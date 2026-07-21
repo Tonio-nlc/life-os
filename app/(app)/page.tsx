@@ -1,12 +1,34 @@
-export default function AujourdhuiPage() {
+import { AujourdhuiShell } from "@/components/aujourdhui/shell";
+import { jourLogique } from "@/lib/jour";
+import { chargerHabitudesDuJour } from "@/lib/habitudes/queries";
+import {
+  chargerKpisDuJour,
+  chargerSparkline,
+} from "@/lib/kpis/queries";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function AujourdhuiPage() {
+  const jour = jourLogique();
+  const supabase = await createClient();
+  const habitudes = await chargerHabitudesDuJour(supabase, jour);
+  const { jour: kpiJour, semaine: kpiSemaine } = await chargerKpisDuJour(
+    supabase,
+    jour,
+  );
+  const sparkline = await chargerSparkline(
+    supabase,
+    jour,
+    habitudes,
+    kpiJour,
+  );
+
   return (
-    <section>
-      <h1 className="font-display text-2xl font-semibold tracking-wide text-[#EEF3F8]">
-        Aujourd&apos;hui
-      </h1>
-      <p className="mt-2 text-sm text-[#8A97A8]">
-        Écran du jour — habitudes et score arrivent en tranche 1–2.
-      </p>
-    </section>
+    <AujourdhuiShell
+      jour={jour}
+      habitudes={habitudes}
+      kpiJour={kpiJour}
+      kpiSemaine={kpiSemaine}
+      sparkline={sparkline}
+    />
   );
 }
