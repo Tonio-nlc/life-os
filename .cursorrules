@@ -1,0 +1,15 @@
+# Contexte projet
+
+Lis `docs/PRD.md` avant toute tâche. Les décisions de la section 3
+sont figées : ne jamais les rediscuter ni les contourner.
+
+Le schéma de base est dans `docs/schema.sql` et
+`docs/schema-02-historique.sql`. Ne pas modifier une table sans
+migration explicite.
+
+`docs/prototype-reference.jsx` est la référence visuelle et
+comportementale. L'interface finale doit s'en rapprocher.
+
+On travaille tranche par tranche (section 9 du PRD). Ne jamais
+anticiper sur une tranche future. La section 4 liste ce qui est
+hors périmètre : ne rien construire de cette liste.
